@@ -50,6 +50,7 @@ router.delete("/:id", authenticate, async (req, res) => {
 
 // Search users - SECURITY: NoSQL injection vulnerability
 router.get("/search/:query", authenticate, async (req, res) => {
+  if (req.params.query.length > 100) return res.status(400).json({ error: "Query too long" });
   try {
     const users = await User.find({
       $or: [

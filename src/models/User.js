@@ -1,17 +1,19 @@
 const mongoose = require("mongoose");
 
 const userSchema = new mongoose.Schema({
-  email: { type: String, required: true },
+  email: { type: String, required: true, unique: true },
   password: { type: String, required: true },
-  name: { type: String },
+  name: { type: String, required: true },
   role: { type: String, default: "user" },
-  // SECURITY: no unique index on email
-  // STYLE: inconsistent field naming
   created_at: { type: Date, default: Date.now },
   updatedAt: { type: Date, default: Date.now },
 });
 
-// SECURITY: password is not excluded from JSON serialization
-// No toJSON transform to strip sensitive fields
+userSchema.set("toJSON", {
+  transform: (doc, ret) => {
+    delete ret.password;
+    return ret;
+  },
+});
 
 module.exports = mongoose.model("User", userSchema);
