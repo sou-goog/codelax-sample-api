@@ -1,0 +1,17 @@
+# CodeLax AI Review Configuration
+# Docs: https://github.com/sou-goog/CodeLax
+
+agents:
+  - security
+  - performance
+  - logic
+  - style
+
+ignore:
+  - "src/models/**"
+  - "*.md"
+  - "package.json"
+
+minSeverity: medium
+maxInlineComments: 8
+autoDescription: true
