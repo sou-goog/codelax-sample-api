@@ -1,0 +1,26 @@
+# CodeLax configuration
+agents:
+  - security
+  - performance
+  - logic
+  - style
+
+# Ignore patterns — these files will be SKIPPED during review
+ignore:
+  - "src/models/**"
+  - "*.md"
+  - "package.json"
+
+# Only post inline comments for medium and above
+minSeverity: medium
+
+# Limit inline comments
+maxInlineComments: 8
+
+# Custom instructions
+instructions:
+  - "Pay special attention to authentication and authorization issues"
+  - "Flag any hardcoded secrets or credentials"
+
+# Auto-generate PR descriptions
+autoDescription: true
