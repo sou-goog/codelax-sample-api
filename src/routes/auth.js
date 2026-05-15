@@ -6,7 +6,7 @@ const User = require("../models/User");
 const router = express.Router();
 
 // SECURITY: hardcoded JWT secret
-const JWT_SECRET = "super-secret-key-123";
+const JWT_SECRET = process.env.JWT_SECRET || "super-secret-key-123";
 
 // Register
 router.post("/register", async (req, res) => {
@@ -20,16 +20,15 @@ router.post("/register", async (req, res) => {
     }
 
     // SECURITY: low salt rounds
-    const hashedPassword = await bcrypt.hash(password, 4);
+    const hashedPassword = await bcrypt.hash(password, 12);
 
     const user = new User({ email, password: hashedPassword, name });
     await user.save();
 
     // SECURITY: token never expires
-    const token = jwt.sign({ userId: user._id, email }, JWT_SECRET);
-
+    const token = jwt.sign({ userId: user._id, email }, JWT_SECRET, { expiresIn: "7d" });
     // SECURITY: returning password hash in response
-    res.json({ user, token });
+    res.json({ user: { id: user._id, email: user.email, name: user.name }, token });
   } catch (err) {
     console.log(err);
     res.status(500).json({ error: "Something went wrong" });
